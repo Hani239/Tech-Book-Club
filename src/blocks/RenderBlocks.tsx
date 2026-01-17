@@ -2,9 +2,15 @@ import { ArchiveBlock } from '@/blocks/ArchiveBlock/Component'
 import { BannerBlock } from '@/blocks/Banner/Component'
 import { CallToActionBlock } from '@/blocks/CallToAction/Component'
 import { CarouselBlock } from '@/blocks/Carousel/Component'
+import { CheckBlock } from '@/blocks/CheckBlock/Component'
+import { ClubBlock } from '@/blocks/ClubBlock/Component'
 import { ContentBlock } from '@/blocks/Content/Component'
 import { FormBlock } from '@/blocks/Form/Component'
+import { HeroBlock } from '@/blocks/HeroBlock/Component'
 import { MediaBlock } from '@/blocks/MediaBlock/Component'
+import { MembershipBlock } from '@/blocks/MembershipBlock/Component'
+import { PathBlock } from '@/blocks/PathBlock/Component'
+import { TestimonialBlock } from '@/blocks/TestimonialBlock/Component'
 import { ThreeItemGridBlock } from '@/blocks/ThreeItemGrid/Component'
 import { toKebabCase } from '@/utilities/toKebabCase'
 import React, { Fragment } from 'react'
@@ -19,7 +25,14 @@ const blockComponents = {
   cta: CallToActionBlock,
   formBlock: FormBlock,
   mediaBlock: MediaBlock,
+
   threeItemGrid: ThreeItemGridBlock,
+  heroBlock: HeroBlock,
+  checkBlock: CheckBlock,
+  pathBlock: PathBlock,
+  membershipBlock: MembershipBlock,
+  testimonialBlock: TestimonialBlock,
+  clubBlock: ClubBlock,
 }
 
 export const RenderBlocks: React.FC<{
@@ -40,7 +53,7 @@ export const RenderBlocks: React.FC<{
 
             if (Block) {
               return (
-                <div className="my-16" key={index}>
+                <div className={index === 0 ? 'mb-16' : 'my-16'} key={index}>
                   {/* eslint-disable-next-line @typescript-eslint/ban-ts-comment */}
                   {/* @ts-ignore - weird type mismatch here */}
                   <Block id={toKebabCase(blockName!)} {...block} />
